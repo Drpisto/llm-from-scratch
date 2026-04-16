@@ -1,6 +1,6 @@
 import attention as attn
 import mlp as mlp
-
+import add_norm as add_norm
 
 import numpy as np
 
@@ -24,8 +24,8 @@ class transformer_block:
         # 4. MLP: Usually expands the hidden dimension by 4x, then projects back
         self.mlp = mlp.mlp(input_dim=d_model, hidden_dim=d_model * 4, output_dim=d_model)
 
-        # 5. Final output layer to project back to vocab size for prediction
-        
+        # 5. Add & Norm: Takes the output of the MLP and adds it to the input of the block, then normalizes
+        self.add_norm = add_norm.add_norm(d_model)
 
     def forward(self, x):
         
@@ -34,21 +34,20 @@ class transformer_block:
         
         attn_output = self.attn.forward(x)
         mlp_output = self.mlp.forward(attn_output)
-        
+        add_norm_output = self.add_norm.forward(x, mlp_output)
 
-        return mlp_output
+        return add_norm_output
     def backward(self, dx, learning_rate=0.01):
-        # Backprop through the output layer
+        # Backprop through Add & Norm (after MLP)
+        d_x_residual, d_mlp_output = self.add_norm.backprop(dx)
 
-        d_mlp_output = dx
-        
         # Backprop through the MLP
         d_attn_output = self.mlp.backprop(d_mlp_output, learning_rate)
-        
+
         # Backprop through the attention layer
-        d_x = self.attn.backprop(d_attn_output, learning_rate)
-        
-        # Note: Positional encoding typically doesn't have learnable parameters, so we skip backprop there
-        return d_x
+        d_x_attn = self.attn.backprop(d_attn_output, learning_rate)
+
+        # Residual connection adds gradients
+        return d_x_residual + d_x_attn
         
         
