@@ -6,7 +6,7 @@ def positional_encoding(seq_len, d_model):
     for pos in range(seq_len):
         for i in range(0, d_model, 2):
 
-            angle = pos / np.power(10000, (2 * i) / d_model)
+            angle = pos / np.power(10000, i / d_model)
 
             PE[pos, i] = np.sin(angle)
 
@@ -24,4 +24,3 @@ class positional_encoder:
         self.PE = positional_encoding(seq_len, self.d_model)
         return x + self.PE[:x.shape[0], :]
     
-

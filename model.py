@@ -25,7 +25,7 @@ class model:
             x = transformer.forward(x)
         probs = self.output_layer.forward(x)
 
-        logits = probs[-1] / temperature
+        logits = self.output_layer.logits[-1] / temperature
 
         top_k_indices = np.argsort(logits)[-top_k:]
         top_k_logits = logits[top_k_indices]
