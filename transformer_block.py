@@ -21,8 +21,8 @@ class transformer_block:
         # (Assuming a single head that projects back to d_model)
         self.attn = attn.Attention(head_num=head_num, w_input_dim=d_model, w_matrixs=w_matrixs)
 
-        # 4. MLP: Usually expands the hidden dimension by 4x, then projects back
-        self.mlp = mlp.mlp(input_dim=d_model, hidden_dim=d_model * 4, output_dim=d_model)
+        # 4. MLP: Usually expands the hidden dimension by 8x, then projects back
+        self.mlp = mlp.mlp(input_dim=d_model, hidden_dim=d_model * 8, output_dim=d_model)
 
         # 5. Add & Norm: Takes the output of the MLP and adds it to the input of the block, then normalizes
         self.add_norm = add_norm.add_norm(d_model)

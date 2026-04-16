@@ -7,11 +7,11 @@ import tokenizer as tc
 import functions as function
 class model:
 
-    def __init__(self, vocab_size, d_model,transformer_blocks=4):
+    def __init__(self, vocab_size, d_model,w_matrixs,transformer_blocks=4):
         self.tc = tc.toknizer()
         self.transformers = []
         for _ in range(transformer_blocks):
-            self.transformers.append(transformer_block(d_model=d_model, w_matrixs=512))
+            self.transformers.append(transformer_block(d_model=d_model, w_matrixs=w_matrixs))
             
         self.emb = emb.embedding(d_model=d_model, word_size=vocab_size)
         self.pos_enc = pe.positional_encoder(d_model=d_model)
@@ -79,3 +79,10 @@ class model:
 
         self.emb.set_parameters(embedding_params)
         self.output_layer.set_parameters(output_params)
+    def get_parameters_number(self):
+        total_params=[]
+        total_params.append(sum(transformer.get_parameters_number() for transformer in self.transformers))
+        total_params.append(self.emb.get_parameters_number())
+        total_params.append(self.output_layer.get_parameters_number())
+        total_params.append(sum(total_params))
+        return total_params
