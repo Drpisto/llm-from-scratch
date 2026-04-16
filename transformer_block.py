@@ -49,5 +49,22 @@ class transformer_block:
 
         # Residual connection adds gradients
         return d_x_residual + d_x_attn
+    def get_parameters(self):
+        return {
+            'attn': self.attn.get_parameters(),
+            'mlp': self.mlp.get_parameters(),
+            
+        }
+    def get_get_parameters_number(self):
+        attn_params = self.attn.get_parameters()
+        mlp_params = self.mlp.get_parameters()
+        
+        total_params = 0
+        for i,j in mlp_params:
+            total_params += mlp_params[i].size
+        for i,j in attn_params:
+            total_params += attn_params[i].size
+        
+        return total_params
         
         

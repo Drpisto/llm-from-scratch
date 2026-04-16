@@ -44,6 +44,12 @@ class mlp:
         self.b1 -= learning_rate * db1
 
         return dx
-
+    def get_parameters(self):
+        return {
+            'w1': self.w1,
+            'b1': self.b1,
+            'w2': self.w2,
+            'b2': self.b2
+        }
 
     

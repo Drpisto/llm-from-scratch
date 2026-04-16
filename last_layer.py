@@ -34,3 +34,10 @@ class last_layer:
         self.b_out -= learning_rate * db_out
         
         return dx
+    def get_parameters(self):
+        return {
+            'w_out': self.w_out,
+            'b_out': self.b_out
+        }
+    def get_parameters_number(self):
+        return self.w_out.size + self.b_out.size

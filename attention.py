@@ -93,4 +93,11 @@ class Attention:
         self.w_v -= learning_rate * (self.x.T @ d_v)
         self.w_o -= learning_rate * d_w_o
         return d_input
+    def get_parameters(self):
+        return {
+            'w_q': self.w_q,
+            'w_k': self.w_k,
+            'w_v': self.w_v,
+            'w_o': self.w_o
+        }
         

@@ -36,3 +36,15 @@ class model:
             d_x = transformer.backward(d_x, learning_rate)
         d_x = self.emb.backprop(d_x, learning_rate)
         return d_x
+    def save_model(self, file_path):
+        # Save the model parameters to a file
+        np.savez(file_path, 
+                 transformers=[transformer.get_parameters() for transformer in self.transformers],
+                 embedding=self.emb.get_parameters(),
+                 
+                 output_layer=self.output_layer.get_parameters(),
+                 num_parameters={
+                     'transformers': [len(self.transformers),sum(transformer.get_parameters_number() for transformer in self.transformers)],
+                     'embedding': self.emb.get_parameters_number(),
+                     'output_layer': self.output_layer.get_parameters_number()
+                 })

@@ -24,3 +24,9 @@ class embedding:
         dw_emb = self.backward(dout)
         self.w_emb -= learning_rate * dw_emb
         return dout
+    def get_parameters(self):
+        return {
+            'w_emb': self.w_emb
+        }
+    def get_parameters_number(self):
+        return self.w_emb.size
