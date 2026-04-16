@@ -41,3 +41,6 @@ class last_layer:
         }
     def get_parameters_number(self):
         return self.w_out.size + self.b_out.size
+    def set_parameters(self, params):
+        self.w_out = params['w_out']
+        self.b_out = params['b_out']

@@ -30,3 +30,5 @@ class embedding:
         }
     def get_parameters_number(self):
         return self.w_emb.size
+    def set_parameters(self, params):
+        self.w_emb = params['w_emb']

@@ -100,4 +100,9 @@ class Attention:
             'w_v': self.w_v,
             'w_o': self.w_o
         }
-        
+    def set_parameters(self, params):
+        self.w_q = params['w_q']
+        self.w_k = params['w_k']
+        self.w_v = params['w_v']
+        self.w_o = params['w_o']
+    

@@ -55,16 +55,19 @@ class transformer_block:
             'mlp': self.mlp.get_parameters(),
             
         }
-    def get_get_parameters_number(self):
+    def get_parameters_number(self):
         attn_params = self.attn.get_parameters()
         mlp_params = self.mlp.get_parameters()
         
         total_params = 0
-        for i,j in mlp_params:
+        for i in mlp_params:
             total_params += mlp_params[i].size
-        for i,j in attn_params:
+        for i in attn_params:
             total_params += attn_params[i].size
         
         return total_params
+    def set_parameters(self, params):
+        self.attn.set_parameters(params['attn'])
+        self.mlp.set_parameters(params['mlp'])
         
         

@@ -51,5 +51,10 @@ class mlp:
             'w2': self.w2,
             'b2': self.b2
         }
+    def set_parameters(self, params):
+        self.w1 = params['w1']
+        self.b1 = params['b1']
+        self.w2 = params['w2']
+        self.b2 = params['b2']
 
     
