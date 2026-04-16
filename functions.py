@@ -5,8 +5,12 @@ def softmax( x):
         return exp_x / np.sum(exp_x, axis=-1, keepdims=True)
 
 def softmax_derivative(z):
-    s = softmax(z).reshape(-1, 1) # تحويله لعمود
-    return np.diagflat(s) - np.dot(s, s.T)
+    s = softmax(z)
+    return np.array([
+        np.diag(si) - np.outer(si, si)
+        for si in s
+    ])
+
 def relu(x):
     return np.maximum(0, x)
 def relu_derivative(z):

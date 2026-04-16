@@ -9,10 +9,10 @@ class model:
 
     def __init__(self, vocab_size, d_model):
         self.tc = tc.toknizer()
-        self.transformer1 = transformer_block(vocab_size, d_model)
-        self.transformer2 = transformer_block(vocab_size, d_model)
-        self.transformer3 = transformer_block(vocab_size, d_model)
-        self.transformer4 = transformer_block(vocab_size, d_model)
+        self.transformer1 = transformer_block( d_model = d_model,w_matrixs=512)
+        self.transformer2 = transformer_block( d_model = d_model,w_matrixs=512)
+        self.transformer3 = transformer_block( d_model = d_model,w_matrixs=512)
+        self.transformer4 = transformer_block( d_model = d_model,w_matrixs=512)
         self.emb = emb.embedding(d_model=d_model, word_size=vocab_size)
         self.pos_enc = pe.positional_encoder(d_model=d_model)
         self.output_layer = last_layer(d_model, vocab_size)
@@ -39,8 +39,6 @@ class model:
         d_x = self.transformer3.backward(d_x, learning_rate)
         d_x = self.transformer2.backward(d_x, learning_rate)
         d_x = self.transformer1.backward(d_x, learning_rate)
-        # Backprop through the positional encoder (if needed) --- IGNORE ---
-        # Note: Positional encoding typically doesn't have learnable parameters, so we skip backprop there
-        # Backprop through the embedding layer (if needed) 
+        
         d_x = self.emb.backprop(d_x, learning_rate)
         return d_x

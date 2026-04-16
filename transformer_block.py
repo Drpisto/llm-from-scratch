@@ -12,14 +12,14 @@ import numpy as np
 
 
 class transformer_block:
-    def __init__(self, vocab_size, d_model): 
+    def __init__(self, d_model,w_matrixs,head_num=8): 
         
         
         
 
         # 3. Attention: Input is d_model, Output is d_model 
         # (Assuming a single head that projects back to d_model)
-        self.attn = attn.Attention(w_output_dim=d_model, w_dim=d_model)
+        self.attn = attn.Attention(head_num=head_num, w_input_dim=d_model, w_matrixs=w_matrixs)
 
         # 4. MLP: Usually expands the hidden dimension by 4x, then projects back
         self.mlp = mlp.mlp(input_dim=d_model, hidden_dim=d_model * 4, output_dim=d_model)
